@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #0d1520;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+  a:hover {
+    color: #747bff;
+  }
+  button {
+    background-color: #f9f9f9;
+  }
+}
+
+@theme {
+  --color-primary: #0d1520;
+  --color-secondary: #0f1724;
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #4b5563;
+  --color-btn-primary: #2474ee;
+  --color-btn-hover: #1d4ed8;
+  --color-btn-secondary: #188644;
+  --color-bg-avatar: #b2c4e8;
+
+
+}
+
+
+/* 
+New scenario button color, Apply Filters, Active color after toggling,   => #2474ee
+primary bg = #0d1520
+secondary bg = #0f1724
+
+
+
+
+
+*/
