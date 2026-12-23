@@ -8,7 +8,7 @@
 
   color-scheme: light dark;
   color: rgba(255, 255, 255, 0.87);
-  background-color: #0d1520;
+  background-color: #151d2d;
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -39,7 +39,7 @@ body {
 
 @theme {
   --color-primary: #0d1520;
-  --color-secondary: #0f1724;
+  --color-secondary: #151d2d;
   --color-text-primary: #ffffff;
   --color-text-secondary: #4b5563;
   --color-btn-primary: #2474ee;

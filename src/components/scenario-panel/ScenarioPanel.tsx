@@ -1,9 +1,10 @@
+import ScenarioList from "./ScenarioList";
 import SearchBar from "./SearchBar";
 import SearchFilters from "./SearchFilters";
 
 export default function ScenarioPanel() {
   return (
-    <div className='w-1/3 h-screen px-3 border-5 border-gray-900'>
+    <div className='w-1/3 h-screen px-2 py-3 bg-primary'>
         {/* Scenario head */}
         <div className='flex justify-between mt-2 mb-4 items-center'>
             <h3 className='text-xl font-bold'>Scenarios (12)</h3>
@@ -14,6 +15,9 @@ export default function ScenarioPanel() {
 
         {/* search filters */}
         <SearchFilters/>
+
+        {/* scenarios list */}
+        <ScenarioList />
 
         
     </div>

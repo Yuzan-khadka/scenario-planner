@@ -5,7 +5,7 @@ import UnitsPanel from "@/components/units-panel/UnitsPanel.tsx";
 
 const ScenarioPlanner = () => {
   return (
-    <>
+    <div className="px-10">
       {/* navbar */}
       <NavBar/>
 
@@ -16,7 +16,7 @@ const ScenarioPlanner = () => {
 
       </div>
 
-    </>
+    </div>
   );
 };
 
