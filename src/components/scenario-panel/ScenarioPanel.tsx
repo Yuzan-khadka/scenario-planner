@@ -3,6 +3,7 @@ import SearchBar from "./SearchBar";
 import SearchFilters from "./SearchFilters";
 
 export default function ScenarioPanel() {
+    
   return (
     <div className='w-1/3 h-screen px-2 py-3 bg-primary'>
         {/* Scenario head */}

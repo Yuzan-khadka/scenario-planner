@@ -1,0 +1,115 @@
+{
+  "scenarios": [
+    {
+      "id": "s1",
+      "name": "Northern Shield",
+      "description": "Infrastructure protection exercise",
+      "status": "active",
+      "startDate": "2026-12-01",
+      "endDate": "2026-12-30",
+      "createdAt": "2026-11-20T10:00:00Z",
+      "updatedAt": "2026-12-15T12:00:00Z"
+    },
+    {
+      "id": "s2",
+      "name": "Operation Aurora",
+      "description": "Joint planning exercise",
+      "status": "active",
+      "startDate": "2026-12-05",
+      "endDate": "2027-01-05",
+      "createdAt": "2026-11-25T10:00:00Z",
+      "updatedAt": "2026-12-14T12:00:00Z"
+    },
+    {
+      "id": "s3",
+      "name": "Baltic Resolve",
+      "description": "Logistics coordination exercise",
+      "status": "draft",
+      "startDate": "2027-01-01",
+      "endDate": "2027-01-30",
+      "createdAt": "2026-12-01T10:00:00Z",
+      "updatedAt": "2026-12-10T12:00:00Z"
+    },
+    {
+      "id": "s4",
+      "name": "Operation Sentinel",
+      "description": "Maintain maritime security",
+      "status": "archived",
+      "startDate": "2027-01-01",
+      "endDate": "2027-01-30",
+      "createdAt": "2026-12-01T10:00:00Z",
+      "updatedAt": "2026-12-10T12:00:00Z"
+    },
+    {
+      "id": "s5",
+      "name": "Exercise Iron Gate",
+      "description": "secure critical supply routes",
+      "status": "draft",
+      "startDate": "2027-01-01",
+      "endDate": "2027-01-30",
+      "createdAt": "2026-12-01T10:00:00Z",
+      "updatedAt": "2026-12-10T12:00:00Z"
+    },
+    {
+      "id": "s6",
+      "name": "Operation Falcon",
+      "description": "Counter insurgency operation",
+      "status": "archived",
+      "startDate": "2027-01-01",
+      "endDate": "2027-01-30",
+      "createdAt": "2026-12-01T10:00:00Z",
+      "updatedAt": "2026-12-10T12:00:00Z"
+    }
+  ],
+
+  "units": [
+    {
+      "id": "u1",
+      "scenarioId": "s1",
+      "name": "Recon Unit Alpha",
+      "type": "reconnaissance",
+      "status": "active",
+      "personnel": 120,
+      "latitude": 54.2,
+      "longitude": 24.1,
+      "description": "Example reconnaissance unit.",
+      "updatedAt": "2026-12-15T10:00:00Z"
+    },
+    {
+      "id": "u2",
+      "scenarioId": "s1",
+      "name": "Logistics Unit Bravo",
+      "type": "logistics",
+      "status": "active",
+      "personnel": 80,
+      "latitude": 54.5,
+      "longitude": 24.5,
+      "description": "Example logistics unit.",
+      "updatedAt": "2026-12-14T10:00:00Z"
+    },
+    {
+      "id": "u3",
+      "scenarioId": "s1",
+      "name": "Command Unit Charlie",
+      "type": "command",
+      "status": "inactive",
+      "personnel": 45,
+      "latitude": 54.7,
+      "longitude": 24.8,
+      "description": "Example command unit.",
+      "updatedAt": "2026-12-13T10:00:00Z"
+    },
+    {
+      "id": "u4",
+      "scenarioId": "s2",
+      "name": "Logistics Unit Delta",
+      "type": "logistics",
+      "status": "active",
+      "personnel": 60,
+      "latitude": 53.8,
+      "longitude": 23.9,
+      "description": "Example logistics unit.",
+      "updatedAt": "2026-12-12T10:00:00Z"
+    }
+  ]
+}

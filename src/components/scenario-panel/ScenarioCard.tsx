@@ -11,7 +11,7 @@ export default function ScenarioCard({ scenario }: { scenario: Scenario }) {
               <span className="inline-block rounded-full h-3 w-3 bg-green-400 mr-4"></span>
               <span>{scenario.name}</span>
             </h4>
-            <h6 className="border border-green-300 bg-green-600 rounded-md text-xs px-1 ">
+            <h6 className="border border-green-300 bg-green-600 rounded-md text-xs px-1 w-16 text-center ">
               {scenario.status.charAt(0).toUpperCase() +
                 scenario.status.slice(1)}
             </h6>
