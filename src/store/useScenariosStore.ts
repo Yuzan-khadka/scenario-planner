@@ -7,7 +7,7 @@ interface ScenarioState {
     }
 }
 
-export const getScenariosStore = () => create<ScenarioState>((set)=> {
+export const useScenariosStore = create<ScenarioState>((set)=> {
 
     return(
         {selectedCategory: "all",
