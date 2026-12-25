@@ -1,9 +1,8 @@
 import { Spinner } from "@/utils/Spinner";
 import ScenarioCard from "./ScenarioCard";
-import { scenariosData } from "@/data/scenarios";
 import { useFetchScenarios } from "@/hooks/scenarios/useFetchScenarios";
-import { useScenariosStore } from "@/store/useScenariosStore";
 import { useMemo } from "react";
+import { useScenariosStore } from "@/store/useScenariosStore";
 
 export default function ScenarioList() {
   const { data: scenarios, isLoading, isError, error } = useFetchScenarios();
@@ -20,11 +19,11 @@ export default function ScenarioList() {
     <div className="mt-4">
       {isLoading && <div className="text-center"><Spinner /> </div>}
       {isError && (
-        <div className="text-red-500">Error loading data: ${error.message}</div>
+        <div className="text-red-500 text-center">Error loading data: {error.message}</div>
       )}
 
       {filteredScenarios?.length === 0 && !isError && !isLoading && (
-        <div className="mb-4">No scenarios found.</div>
+        <div className="mb-4 text-blue-500 text-center">!! No scenarios found !!</div>
       )}
 
       {filteredScenarios && filteredScenarios.length > 0 && (
