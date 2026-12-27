@@ -3,7 +3,7 @@ import { RiArrowRightSLine, RiCalendarLine } from "@remixicon/react";
 
 export default function ScenarioCard({ scenario }: { scenario: Scenario }) {
   return (
-    <li key={scenario.id} className="bg-secondary rounded-lg px-4 py-3 mb-2">
+    <li className="bg-secondary rounded-lg px-4 py-3 mb-2">
       <div className="flex items-center gap-3">
         <div className="flex-1">
           <div className="flex justify-between items-center">
