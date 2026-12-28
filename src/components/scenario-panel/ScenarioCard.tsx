@@ -3,7 +3,11 @@ import { RiArrowRightSLine, RiCalendarLine } from "@remixicon/react";
 
 export default function ScenarioCard({ scenario }: { scenario: Scenario }) {
   return (
-    <li className="bg-secondary rounded-lg px-4 py-3 mb-2">
+    <li tabIndex={0} 
+    onClick={(e) => {
+        e.currentTarget.focus();
+      }}
+    className="bg-secondary rounded-lg px-4 py-3 mb-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-600">
       <div className="flex items-center gap-3">
         <div className="flex-1">
           <div className="flex justify-between items-center">

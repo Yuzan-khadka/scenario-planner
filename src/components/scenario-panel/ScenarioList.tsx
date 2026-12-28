@@ -1,30 +1,11 @@
 import { Spinner } from "@/utils/Spinner";
 import ScenarioCard from "./ScenarioCard";
 import { useFetchScenarios } from "@/hooks/scenarios/useFetchScenarios";
-import { useMemo } from "react";
-import { useScenariosStore } from "@/store/useScenariosStore";
+import type { Scenario } from "@/types/scenario";
 
-export default function ScenarioList() {
-  const { data: scenarios, isLoading, isError, error } = useFetchScenarios();
 
-  const selectedCategory = useScenariosStore((state) => state.selectedCategory);
-
-  const searchQuery = useScenariosStore((state) => state.searchQuery);
-
-  //   filtering list based on search query and category
-  const filteredScenarios = useMemo(() => {
-    const normalizedQuery = searchQuery.trim().toLowerCase();
-
-    return scenarios?.filter((scenario) => {
-      const matchesCategory = selectedCategory === "all" || scenario.status === selectedCategory;
-
-      const matchesSearch =
-        normalizedQuery === "" || scenario.name.toLowerCase().includes(normalizedQuery);
-
-      return matchesCategory && matchesSearch;
-    });
-  }, [scenarios, selectedCategory, searchQuery]);
-
+export default function ScenarioList({filteredScenarios}: {filteredScenarios: Scenario[] | undefined }) {
+  const {isLoading, isError, error } = useFetchScenarios();
 
   return (
     <div className="mt-4">
