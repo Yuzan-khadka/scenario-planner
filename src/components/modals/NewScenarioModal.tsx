@@ -1,26 +1,76 @@
+import useCreateScenario from "@/hooks/scenarios/useCreateScenario";
 import type { ScenarioStatus } from "@/types/scenario";
 import { useState } from "react";
+import { toast } from "sonner";
 
 interface NewScenarioModalProps {
   isOpen: boolean;
   onClose: () => void;
 }
 
-export default function NewScenarioModal({ isOpen, onClose }: NewScenarioModalProps) {
+export default function NewScenarioModal({
+  isOpen,
+  onClose,
+}: NewScenarioModalProps) {
+  const [formData, setFormData] = useState({
+    name: "",
+    description: "",
+    status: "draft" as ScenarioStatus,
+    startDate: "",
+    endDate: "",
+  });
 
-  const [name, setName] = useState("");
-  const [description, setDescription] = useState("");
-  const [status, setStatus] = useState<ScenarioStatus>("draft");
-  const [startDate, setStartDate] = useState("");
-  const [endDate, setEndDate] = useState("");
+  // Single handler for all inputs, textareas, and selects
+  const handleChange = (
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+    >,
+  ) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
 
-  
+  const mutation = useCreateScenario();
+
+  const currentDateTime =  new Date().toISOString();
+
+  const handleSubmit = (e: React.SubmitEvent) => {
+    e.preventDefault();
+    console.log("printed");
+
+    if (!formData.name.trim() || !formData.description.trim()) return ;
+    
+      mutation.mutate(
+        {
+            ...formData,
+            id: crypto.randomUUID(),
+            name: formData.name.trim(),
+            description: formData.description.trim(),
+            status: formData.status.toLowerCase() as ScenarioStatus,
+            createdAt: currentDateTime,
+            updatedAt: currentDateTime,
+        },
+        {
+          onSuccess: () => {
+            // Optionally, you can show a success message or perform other actions here
+            toast.success("Comment posted successfully!");
+            onClose();
+          },
+
+          onError: () => {
+            toast.error("Failed to post comment. Please try again.");
+          },
+        },
+      );
+  };
+
   if (!isOpen) return null;
 
-   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4"
-    >
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
       <div
         onClick={(e) => e.stopPropagation()}
         className="w-full max-w-lg rounded-2xl border border-slate-800 bg-secondary p-6 text-slate-100 shadow-2xl shadow-black/60"
@@ -41,7 +91,7 @@ export default function NewScenarioModal({ isOpen, onClose }: NewScenarioModalPr
         </div>
 
         {/* Form */}
-        <form onSubmit={() => {}} className="mt-5 space-y-4">
+        <form onSubmit={handleSubmit} className="mt-5 space-y-4">
           {/* Scenario Name (Required) */}
           <div>
             <label
@@ -52,10 +102,11 @@ export default function NewScenarioModal({ isOpen, onClose }: NewScenarioModalPr
             </label>
             <input
               id="scenario-name"
+              name="name"
               type="text"
               required
-              value={name}
-              onChange={(e) => setName(e.target.value)}
+              value={formData.name}
+              onChange={handleChange}
               placeholder="e.g., Q4 Growth Forecast"
               className="w-full rounded-xl border border-slate-700/80 bg-primary px-3.5 py-2.5 text-sm text-white placeholder-slate-500 transition focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
             />
@@ -71,10 +122,11 @@ export default function NewScenarioModal({ isOpen, onClose }: NewScenarioModalPr
             </label>
             <textarea
               id="scenario-description"
+              name="description"
               rows={3}
               required
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
+              value={formData.description}
+              onChange={handleChange}
               placeholder="Briefly describe this scenario..."
               className="w-full rounded-xl border border-slate-700/80 bg-primary px-3.5 py-2.5 text-sm text-white placeholder-slate-500 transition focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
             />
@@ -90,9 +142,10 @@ export default function NewScenarioModal({ isOpen, onClose }: NewScenarioModalPr
             </label>
             <select
               id="scenario-status"
+              name="status"
               required
-              value={status}
-              onChange={(e) => setStatus(e.target.value as ScenarioStatus)}
+              value={formData.status}
+              onChange={handleChange}
               className="w-full rounded-xl border border-slate-700/80 bg-primary px-3.5 py-2.5 text-sm text-white transition [color-scheme:dark] focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
             >
               <option value="Active">Active</option>
@@ -115,9 +168,10 @@ export default function NewScenarioModal({ isOpen, onClose }: NewScenarioModalPr
               </label>
               <input
                 id="scenario-start-date"
+                name="startDate"
                 type="date"
-                value={startDate}
-                onChange={(e) => setStartDate(e.target.value)}
+                value={formData.startDate}
+                onChange={handleChange}
                 className="w-full rounded-xl border border-slate-700/80 bg-primary px-3.5 py-2.5 text-sm text-white transition [color-scheme:dark] focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
               />
             </div>
@@ -134,10 +188,11 @@ export default function NewScenarioModal({ isOpen, onClose }: NewScenarioModalPr
               </label>
               <input
                 id="scenario-end-date"
+                name="endDate"
                 type="date"
-                min={startDate || undefined}
-                value={endDate}
-                onChange={(e) => setEndDate(e.target.value)}
+                min={formData.startDate || undefined}
+                value={formData.endDate}
+                onChange={handleChange}
                 className="w-full rounded-xl border border-slate-700/80 bg-primary px-3.5 py-2.5 text-sm text-white transition [color-scheme:dark] focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
               />
             </div>
@@ -147,6 +202,7 @@ export default function NewScenarioModal({ isOpen, onClose }: NewScenarioModalPr
           <div className="mt-6 flex justify-end gap-3 border-t border-slate-800/80 pt-4">
             <button
               type="button"
+              disabled={mutation.isPending}
               onClick={onClose}
               className="rounded-xl border border-slate-700 bg-transparent px-4 py-2 text-sm font-medium text-slate-300 transition hover:bg-slate-800 hover:text-white"
             >
@@ -154,14 +210,14 @@ export default function NewScenarioModal({ isOpen, onClose }: NewScenarioModalPr
             </button>
             <button
               type="submit"
+              disabled={mutation.isPending}
               className="bg-btn-primary rounded-xl px-4 py-2 text-sm font-bold text-white transition duration-150 ease-in-out hover:cursor-pointer active:scale-95 active:shadow-inner"
             >
-              Create Scenario
+              {mutation.isPending ? "Creating..." : "Create Scenario"}
             </button>
           </div>
         </form>
       </div>
     </div>
-
   );
 }

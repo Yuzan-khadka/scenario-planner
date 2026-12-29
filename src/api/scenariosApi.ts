@@ -16,9 +16,9 @@ export const getAllScenarios = async (): Promise<Scenario[]> => {
 
 // create new scenario
 
-export const createScenario = async (
+export const createScenario = async<T> (
   newScenario: Scenario,
-): Promise<Scenario> => {
+): Promise<T> => {
   await delay();
 
   const response = await fetch(`${API_BASE_URL}/scenarios`, {
