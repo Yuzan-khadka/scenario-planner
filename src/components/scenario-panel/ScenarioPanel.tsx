@@ -39,7 +39,7 @@ export default function ScenarioPanel() {
 
 
   return (
-    <div className='w-1/3 h-screen px-2 py-3 bg-primary'>
+    <div className='w-1/3 flex flex-col px-2 py-3 bg-primary overflow-hidden'>
         {/* Scenario head */}
         <div className='flex justify-between mt-2 mb-4 items-center'>
             <h3 className='text-xl font-bold'>Scenarios ({filteredScenarios?.length ?? 0})</h3>

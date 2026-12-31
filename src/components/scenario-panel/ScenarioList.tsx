@@ -8,7 +8,7 @@ export default function ScenarioList({filteredScenarios}: {filteredScenarios: Sc
   const {isLoading, isError, error } = useFetchScenarios();
 
   return (
-    <div className="mt-4">
+    <div className="mt-4 overflow-auto no-scrollbar">
       {isLoading && (
         <div className="text-center">
           <Spinner />{" "}
@@ -27,7 +27,7 @@ export default function ScenarioList({filteredScenarios}: {filteredScenarios: Sc
       )}
 
       {filteredScenarios && filteredScenarios.length > 0 && (
-        <ul className="list-none">
+        <ul className=" list-none">
           {filteredScenarios.map((scenario) => (
             <ScenarioCard key={scenario.id} scenario={scenario} />
           ))}

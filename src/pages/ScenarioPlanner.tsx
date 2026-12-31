@@ -5,11 +5,11 @@ import UnitsPanel from "@/components/units-panel/UnitsPanel.tsx";
 
 const ScenarioPlanner = () => {
   return (
-    <div className="px-10">
+    <div className="px-10 flex flex-col h-screen">
       {/* navbar */}
       <NavBar/>
 
-      <div className="flex gap-3 w-full">
+      <div className="flex flex-1 min-h-0 gap-3 w-full ">
         <ScenarioPanel/>
         <MapWorkspace/>
         <UnitsPanel/>

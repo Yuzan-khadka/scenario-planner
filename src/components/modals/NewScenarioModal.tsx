@@ -12,6 +12,7 @@ export default function NewScenarioModal({
   isOpen,
   onClose,
 }: NewScenarioModalProps) {
+  
   const [formData, setFormData] = useState({
     name: "",
     description: "",
