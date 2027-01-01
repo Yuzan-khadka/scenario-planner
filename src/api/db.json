@@ -34,11 +34,11 @@
       "id": "s4",
       "name": "Operation Sentinel",
       "description": "Maintain maritime security",
-      "status": "archived",
+      "status": "active",
       "startDate": "2027-01-01",
       "endDate": "2027-01-30",
       "createdAt": "2026-12-01T10:00:00Z",
-      "updatedAt": "2026-12-10T12:00:00Z"
+      "updatedAt": "2027-01-01T03:26:36.967Z"
     },
     {
       "id": "s5",
@@ -59,16 +59,6 @@
       "endDate": "2027-01-30",
       "createdAt": "2026-12-01T10:00:00Z",
       "updatedAt": "2026-12-10T12:00:00Z"
-    },
-    {
-      "name": "Latest Scenario",
-      "description": "This is a description of new scenario.",
-      "status": "archived",
-      "startDate": "2027-01-01",
-      "endDate": "2027-01-31",
-      "id": "y3lF4_uWxO8",
-      "createdAt": "2026-12-29T02:54:20.862Z",
-      "updatedAt": "2026-12-29T02:54:20.862Z"
     }
   ],
   "units": [
@@ -110,7 +100,7 @@
     },
     {
       "id": "u4",
-      "scenarioId": "s2",
+      "scenarioId": null,
       "name": "Logistics Unit Delta",
       "type": "logistics",
       "status": "active",

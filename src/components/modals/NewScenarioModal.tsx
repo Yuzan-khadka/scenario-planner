@@ -12,11 +12,11 @@ export default function NewScenarioModal({
   isOpen,
   onClose,
 }: NewScenarioModalProps) {
-  
+
   const [formData, setFormData] = useState({
     name: "",
     description: "",
-    status: "draft" as ScenarioStatus,
+    status: "active" as ScenarioStatus,
     startDate: "",
     endDate: "",
   });
@@ -40,7 +40,6 @@ export default function NewScenarioModal({
 
   const handleSubmit = (e: React.SubmitEvent) => {
     e.preventDefault();
-    console.log("printed");
 
     if (!formData.name.trim() || !formData.description.trim()) return ;
     
@@ -57,12 +56,12 @@ export default function NewScenarioModal({
         {
           onSuccess: () => {
             // Optionally, you can show a success message or perform other actions here
-            toast.success("Comment posted successfully!");
+            toast.success("Scenario created successfully!");
             onClose();
           },
 
           onError: () => {
-            toast.error("Failed to post comment. Please try again.");
+            toast.error("Failed to create scenario. Please try again.");
           },
         },
       );

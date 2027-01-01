@@ -6,16 +6,18 @@ import NewScenarioModal from "@/components/modals/NewScenarioModal"
 import { useState } from "react";
 import { useMemo } from "react";
 import { useScenariosStore } from "@/store/useScenariosStore";
+import ScenarioModal from "../modals/ScenarioModal";
 
 export default function ScenarioPanel() {
 
     const [isOpen, setIsOpen] = useState(false);
 
-    const {data: scenarios} = useFetchScenarios();
-
     const toggleOpen = () => {
         setIsOpen(prev => !prev);
     }
+
+    const {data: scenarios} = useFetchScenarios();
+
 
     // zustand state for category and search query
      const selectedCategory = useScenariosStore((state) => state.selectedCategory);
@@ -48,7 +50,7 @@ export default function ScenarioPanel() {
             >+ New Scenario</button>
         </div>
 
-       {isOpen && <NewScenarioModal isOpen={isOpen} onClose={() => setIsOpen(false)}/>}
+       {isOpen && <ScenarioModal  isOpen={isOpen} onClose={() => setIsOpen(false)}/>}
         {/* search bar */}
         <SearchBar/>
 
@@ -58,7 +60,6 @@ export default function ScenarioPanel() {
         {/* scenarios list */}
         <ScenarioList filteredScenarios = {filteredScenarios} />
 
-        
     </div>
   )
 }
