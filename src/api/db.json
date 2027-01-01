@@ -24,11 +24,11 @@
       "id": "s3",
       "name": "Baltic Resolve",
       "description": "Logistics coordination exercise",
-      "status": "draft",
+      "status": "active",
       "startDate": "2027-01-01",
       "endDate": "2027-01-30",
       "createdAt": "2026-12-01T10:00:00Z",
-      "updatedAt": "2026-12-10T12:00:00Z"
+      "updatedAt": "2027-01-01T18:36:41.742Z"
     },
     {
       "id": "s4",
@@ -54,11 +54,21 @@
       "id": "s6",
       "name": "Operation Falcon",
       "description": "Counter insurgency operation",
-      "status": "archived",
+      "status": "draft",
       "startDate": "2027-01-01",
       "endDate": "2027-01-30",
       "createdAt": "2026-12-01T10:00:00Z",
-      "updatedAt": "2026-12-10T12:00:00Z"
+      "updatedAt": "2027-01-01T18:37:07.713Z"
+    },
+    {
+      "name": "Lastest scenario",
+      "description": "New scenario added.",
+      "status": "archived",
+      "startDate": "2027-01-29",
+      "endDate": "2027-02-06",
+      "updatedAt": "2027-01-01T18:37:32.750Z",
+      "id": "k0YcKjAYtX0",
+      "createdAt": "2027-01-01T18:33:15.242Z"
     }
   ],
   "units": [

@@ -31,7 +31,7 @@ export function useScenarioForm({ initialData, onSuccess }: UseScenarioFormProps
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!formData.name.trim() || !formData.description.trim()) return;
 
